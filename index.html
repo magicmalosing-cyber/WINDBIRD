@@ -57,10 +57,24 @@
         header {
             background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
             color: white;
-            padding: 2rem 1rem 1.5rem;
-            text-align: center;
+            padding: 1.8rem 1rem 1.5rem;
             box-shadow: var(--shadow);
             position: relative;
+        }
+
+        .header-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .header-main {
+            text-align: center;
+            flex: 1 1 300px;
         }
 
         .header-title {
@@ -77,6 +91,67 @@
             opacity: 0.85;
             font-weight: 300;
             margin-bottom: 0.8rem;
+        }
+
+        .header-line-qr {
+            background: white;
+            color: var(--text-dark);
+            padding: 0.55rem 0.7rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            flex-shrink: 0;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header-line-qr:hover {
+            transform: translateY(-2px);
+        }
+
+        .header-line-qr img {
+            width: 84px;
+            height: 84px;
+            display: block;
+            border-radius: 4px;
+        }
+
+        .header-line-qr-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #06c755;
+            margin-top: 0.3rem;
+            line-height: 1.2;
+        }
+
+        .header-line-qr-id {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        @media (max-width: 640px) {
+            .header-inner {
+                gap: 1rem;
+            }
+            .header-title {
+                font-size: 1.85rem;
+            }
+            .header-line-qr {
+                flex-direction: row;
+                gap: 0.65rem;
+                padding: 0.5rem 0.85rem;
+            }
+            .header-line-qr img {
+                width: 64px;
+                height: 64px;
+            }
+            .header-line-qr-text {
+                text-align: left;
+            }
         }
 
         .track-order-top-btn {
@@ -581,12 +656,23 @@
     </div>
 
     <header>
-        <div class="header-title" id="headerTitle" onclick="handleTitleClick()">風鳥堂林口中山店</div>
-        <div class="header-subtitle">官方 LINE ID: @694hwlae ‧ 營業時間 11:00 ~ 22:00  地址：新北市林口區中山路247號 電話：02-26011950</div>
-        <!-- 🔍 頂部追蹤訂單按鈕 -->
-        <button class="track-order-top-btn" onclick="openTrackModal()">
-            <i class="fa-solid fa-magnifying-glass-location"></i> 🔍 查詢我的訂單狀態
-        </button>
+        <div class="header-inner">
+            <div class="header-main">
+                <div class="header-title" id="headerTitle" onclick="handleTitleClick()">風鳥堂林口中山店</div>
+                <div class="header-subtitle">官方 LINE ID: @694hwlae ‧ 營業時間 11:00 ~ 22:00  地址：新北市林口區中山路247號 電話：02-26011950</div>
+                <!-- 🔍 頂部追蹤訂單按鈕 -->
+                <button class="track-order-top-btn" onclick="openTrackModal()">
+                    <i class="fa-solid fa-magnifying-glass-location"></i> 🔍 查詢我的訂單狀態
+                </button>
+            </div>
+            <a class="header-line-qr" href="https://line.me/R/ti/p/@694hwlae" target="_blank" rel="noopener noreferrer" title="訂餐如有任何問題，請掃描或點擊加入風鳥堂官方 LINE與店員聯繫">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=4&data=https%3A%2F%2Fline.me%2FR%2Fti%2Fp%2F%40694hwlae" alt="風鳥堂官方 LINE QR Code (@694hwlae)">
+                <div class="header-line-qr-text">
+                    <div class="header-line-qr-label"><i class="fa-brands fa-line"></i> 掃碼加官方LINE</div>
+                    <div class="header-line-qr-id">@694hwlae</div>
+                </div>
+            </a>
+        </div>
     </header>
 
     <div class="container">
@@ -820,7 +906,8 @@
                 <a href="javascript:void(0)" 
                    onclick="handleAutoPayAndSubmit('https://qrcodepay.line.me/qr/payment/BOjxDmAUQUtFfo9Of0%252Fxg8itSY90KZ6E5Ws%252BRp6EcM5ansUivida28vnpnvM%252FAcR')" 
                    style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; background-color: #06c755; color: white; padding: 0.85rem 1rem; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 1.05rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-                    <i class="fa-brands fa-line" style="font-size: 1.5rem;"></i> 點擊付款並發送訂單 ➔
+                    <i class="fa-brands fa-line" style="font-size: 1.5rem;"></i> 點擊付款並發送訂單 ➔只要您尚未付款完成，訂單就不會處理，有任何問題請在首頁掃描官方LINE聯繫店員，謝謝
+                    
                 </a>
             </div>
 
